@@ -25,7 +25,7 @@ A GTK app to watch, command and shape the Claude Code mascots that live in my Wa
 
 ## The idea
 
-<img src="docs/images/overview.svg" alt="Three places on the bar, each tied to a Claude Code session" width="100%">
+<img src="docs/images/overview.svg" alt="Three animated mascots on the bar, each tied to a Claude Code session" width="100%">
 
 Each open session gets a mascot with a place on the bar. It shows whether that session is working, waiting for you or idle.
 
