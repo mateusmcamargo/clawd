@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380">
+    <rect x="0" y="0" width="880" height="380" fill="#101116" stroke="#7a3d46" stroke-width="2"/>
+    <rect x="16" y="14" width="108" height="24" fill="#ff6e6e"/>
+    <text x="70" y="31" fill="#101116" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle" font-weight="bold">¹claudes</text>
+    <text x="136" y="31" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="start">²personalities</text>
+    <text x="282" y="31" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="start">³behavior</text>
+    <text x="862" y="31" fill="#6272a4" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="end">21:00:00</text>
+    <rect x="16" y="62" width="276" height="160" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="28" y="54" width="48" height="16" fill="#101116"/><text x="34" y="67" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">left</text>
+    <rect x="36" y="90" width="34" height="30" fill="#ff6e6e"/>
+    <text x="86" y="102" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="start" font-weight="bold">Claudinho</text>
+    <text x="86" y="122" fill="#50fa7b" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start">working</text>
+    <rect x="36" y="192" width="9" height="8" fill="#7a3d46"/>
+    <rect x="51" y="186" width="9" height="14" fill="#7a3d46"/>
+    <rect x="66" y="178" width="9" height="22" fill="#ff6e6e"/>
+    <rect x="81" y="170" width="9" height="30" fill="#ff6e6e"/>
+    <rect x="96" y="182" width="9" height="18" fill="#7a3d46"/>
+    <rect x="111" y="174" width="9" height="26" fill="#ff6e6e"/>
+    <rect x="126" y="166" width="9" height="34" fill="#ff6e6e"/>
+    <rect x="141" y="188" width="9" height="12" fill="#7a3d46"/>
+    <rect x="156" y="180" width="9" height="20" fill="#ff6e6e"/>
+    <rect x="171" y="172" width="9" height="28" fill="#ff6e6e"/>
+    <rect x="186" y="184" width="9" height="16" fill="#7a3d46"/>
+    <rect x="201" y="190" width="9" height="10" fill="#7a3d46"/>
+    <rect x="216" y="176" width="9" height="24" fill="#ff6e6e"/>
+    <rect x="231" y="168" width="9" height="32" fill="#ff6e6e"/>
+    <rect x="246" y="186" width="9" height="14" fill="#7a3d46"/>
+    <rect x="261" y="194" width="9" height="6" fill="#7a3d46"/>
+    <rect x="302" y="62" width="276" height="160" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="314" y="54" width="66" height="16" fill="#101116"/><text x="320" y="67" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">middle</text>
+    <rect x="322" y="90" width="34" height="30" fill="#ff6e6e"/>
+    <text x="372" y="102" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="start" font-weight="bold">Claudemir</text>
+    <text x="372" y="122" fill="#6272a4" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start">idle</text>
+    <rect x="322" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="337" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="352" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="367" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="382" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="397" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="412" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="427" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="442" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="457" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="472" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="487" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="502" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="517" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="532" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="547" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="588" y="62" width="276" height="160" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="600" y="54" width="57" height="16" fill="#101116"/><text x="606" y="67" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">right</text>
+    <rect x="608" y="90" width="34" height="30" fill="#ff6e6e"/>
+    <text x="658" y="102" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="start" font-weight="bold">Claudete</text>
+    <text x="658" y="122" fill="#8be9fd" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start">waiting</text>
+    <rect x="608" y="170" width="9" height="30" fill="#ff6e6e"/>
+    <rect x="623" y="164" width="9" height="36" fill="#ff6e6e"/>
+    <rect x="638" y="194" width="9" height="6" fill="#7a3d46"/>
+    <rect x="653" y="186" width="9" height="14" fill="#7a3d46"/>
+    <rect x="668" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="683" y="190" width="9" height="10" fill="#7a3d46"/>
+    <rect x="698" y="182" width="9" height="18" fill="#7a3d46"/>
+    <rect x="713" y="166" width="9" height="34" fill="#ff6e6e"/>
+    <rect x="728" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="743" y="188" width="9" height="12" fill="#7a3d46"/>
+    <rect x="758" y="196" width="9" height="4" fill="#7a3d46"/>
+    <rect x="773" y="168" width="9" height="32" fill="#ff6e6e"/>
+    <rect x="788" y="192" width="9" height="8" fill="#7a3d46"/>
+    <rect x="803" y="184" width="9" height="16" fill="#7a3d46"/>
+    <rect x="818" y="164" width="9" height="36" fill="#ff6e6e"/>
+    <rect x="833" y="172" width="9" height="28" fill="#ff6e6e"/>
+    <rect x="16" y="244" width="848" height="118" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="28" y="236" width="84" height="16" fill="#101116"/><text x="34" y="249" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">commands</text>
+    <rect x="36" y="270" width="150" height="30" fill="#181a22" stroke="#343746" stroke-width="2"/>
+    <text x="111" y="290" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">focus terminal</text>
+    <rect x="200" y="270" width="150" height="30" fill="#181a22" stroke="#343746" stroke-width="2"/>
+    <text x="275" y="290" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">play</text>
+    <rect x="364" y="270" width="150" height="30" fill="#181a22" stroke="#343746" stroke-width="2"/>
+    <text x="439" y="290" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">call home</text>
+    <rect x="528" y="270" width="150" height="30" fill="#181a22" stroke="#343746" stroke-width="2"/>
+    <text x="603" y="290" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">throw off</text>
+    <rect x="692" y="270" width="150" height="30" fill="#181a22" stroke="#343746" stroke-width="2"/>
+    <text x="767" y="290" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">visit</text>
+    <text x="36" y="340" fill="#6272a4" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start">1-3 switch tabs    q quit</text>
+</svg>

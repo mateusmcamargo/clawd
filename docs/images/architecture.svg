@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300">
+    <rect x="0" y="0" width="880" height="300" fill="#101116"/>
+    <rect x="20" y="60" width="200" height="180" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="32" y="52" width="93" height="16" fill="#101116"/><text x="38" y="65" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">clawd app</text>
+    <text x="120" y="108" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">clawd.py</text>
+    <text x="120" y="138" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">this repository</text>
+    <rect x="340" y="60" width="200" height="180" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="352" y="52" width="120" height="16" fill="#101116"/><text x="358" y="65" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">shared files</text>
+    <text x="440" y="108" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">clawd.conf</text>
+    <text x="440" y="138" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">clawd-cmd</text>
+    <text x="440" y="168" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">clawd-slots</text>
+    <text x="440" y="198" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">clawd-info/</text>
+    <rect x="660" y="60" width="200" height="180" fill="none" stroke="#7a3d46" stroke-width="2"/><rect x="672" y="52" width="66" height="16" fill="#101116"/><text x="678" y="65" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="start" font-weight="bold">waybar</text>
+    <text x="760" y="108" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">modules/clawd</text>
+    <text x="760" y="138" fill="#f8f8f2" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="14" text-anchor="middle">scripts/clawd.sh</text>
+    <text x="280" y="120" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">writes ›</text>
+    <text x="280" y="190" fill="#8be9fd" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">‹ reads</text>
+    <text x="600" y="120" fill="#ff6e6e" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">reads ›</text>
+    <text x="600" y="190" fill="#8be9fd" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">‹ writes</text>
+</svg>
