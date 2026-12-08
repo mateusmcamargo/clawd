@@ -8,7 +8,7 @@ Palette and font come from ~/.config/waybar/scripts/menu-ui.py. Pages:
   Claudes        the three places on the bar: what each session is doing, focus its terminal,
                  play an animation, call it home, throw it off the bar, invite a visitor
   Personalities  create, edit and delete them, and choose who takes each place
-  Behavior       walking, falling and timing settings and always-on
+  Behavior       walking, falling and timing settings, always-on and what gets built
 
 Files shared with the bar (see ~/.config/waybar/docs/02-modulos.md):
   ~/.config/clawd/clawd.conf                 settings and personalities (written here)
@@ -76,6 +76,13 @@ SETTINGS = (
     )),
 )
 
+# what the session runs -> label; the names are also those of the sprites, as in SITE_NAMES of
+# modules/clawd/main.c
+SITES = {"emulator": "emulator", "server": "server", "container": "containers",
+         "build": "build / test", "command": "command"}
+SITE_SPRITES = {"emulator": "phone", "server": "rack", "container": "stack", "build": "rocket",
+                "command": "terminal"}
+
 # animation -> label; the first group are the gags, which can be favorites
 GAGS = {"coffee": "Coffee", "dance": "Dance", "nap": "Nap", "robot": "Robot", "deploy": "Deploy",
         "tokens": "Tokens", "prompt": "Prompt", "hallucinate": "Hallucinate", "context": "Context",
@@ -105,6 +112,8 @@ window.cl-window {{ background-color: {BG}; }}
 .cl-window button:hover {{ background: {LINE}; }}
 .cl-window button.cl-on {{ background: {CORAL}; }}
 .cl-window button.cl-on label {{ color: {BG}; font-weight: bold; }}
+.cl-window button.cl-pick {{ border: 1px solid {LINE}; padding: 3px 8px; }}
+.cl-window button.cl-picked {{ border-color: {CORAL}; background: {LINE}; }}
 .cl-window button:disabled label {{ color: {LINE}; }}
 .cl-window entry {{ font: 10pt "{FONT}"; color: {FG}; background: transparent; border: none;
     border-bottom: 1px solid {CORAL_DIM}; border-radius: 0; box-shadow: none; padding: 1px 4px;
@@ -139,7 +148,7 @@ class Config:
             self.ini.read(CONF)
         except configparser.Error:
             pass  # a broken file is replaced by the defaults on the next save
-        for section in ("general", "slots"):
+        for section in ("general", "slots", "sites"):
             if not self.ini.has_section(section):
                 self.ini.add_section(section)
         if not self.ids():
@@ -859,13 +868,58 @@ class App:
                 panel.add_row(slider_row(text.lower(), self.config.number(key, default), low, high, step,
                                          lambda v, d=divisor, u=unit: f"{v / d:g} {u}", store))
             box.pack_start(panel, False, False, 0)
+        box.pack_start(self.building_panel(), False, False, 0)
         reset = button("restore defaults", self.restore)
         reset.set_halign(Gtk.Align.START)
         general.add_row(reset)
 
+    def building_panel(self):
+        def toggle(on):
+            self.config.ini["general"]["build"] = str(int(on))
+            self.config.save()
+            self.say("Saved")
+
+        panel = Panel("building")
+        panel.add_row(check_cell("claudes build what their sessions run",
+                                 self.config.number("build", 1) != 0, toggle))
+        for kind, text in SITES.items():
+            chosen = self.config.ini["sites"].get(kind)
+            if chosen not in SITES:
+                chosen = kind
+            name = label(text)
+            name.set_size_request(230, -1)
+            choices = [self.site_button(kind, sprite, sprite == chosen) for sprite in SITES]
+            panel.add_row(hbox(name, *choices, spacing=4))
+        return panel
+
+    def site_button(self, kind, sprite, picked):
+        pick = Gtk.Button()
+        pick.set_can_focus(False)
+        pick.set_tooltip_text(SITE_SPRITES[sprite])
+        try:
+            image = GdkPixbuf.Pixbuf.new_from_file(str(WAYBAR / f"icons/clawd-site{sprite}-0.png"))
+            pick.add(Gtk.Image.new_from_pixbuf(image.scale_simple(
+                image.get_width() * 2, image.get_height() * 2, GdkPixbuf.InterpType.NEAREST)))
+        except GLib.Error:
+            pick.add(Gtk.Label(label=SITE_SPRITES[sprite]))
+        context = pick.get_style_context()
+        context.add_class("cl-pick")
+        if picked:
+            context.add_class("cl-picked")
+
+        def choose(*_):
+            self.config.ini["sites"][kind] = sprite
+            self.config.save()
+            self.say("Saved")
+            self.render()
+
+        pick.connect("clicked", choose)
+        return pick
+
     def restore(self):
-        self.config.ini.remove_section("general")
-        self.config.ini.add_section("general")
+        for section in ("general", "sites"):
+            self.config.ini.remove_section(section)
+            self.config.ini.add_section(section)
         self.config.save()
         self.say("Defaults restored; personalities were not touched")
         self.render()
