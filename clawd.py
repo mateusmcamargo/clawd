@@ -51,8 +51,8 @@ STATE = Path.home() / ".local/state/archangel"
 ALWAYS_FLAG = STATE / "clawd-always"
 CMD_FILE, SLOTS_FILE, INFO_DIR = RUNTIME / "clawd-cmd", RUNTIME / "clawd-slots", RUNTIME / "clawd-info"
 
-SLOTS = 3  # as in modules/clawd/main.c and scripts/clawd.sh
-PLACES = ("Left", "Right", "Middle")  # where the home of each slot is
+SLOTS = 5  # as in modules/clawd/main.c and scripts/clawd.sh
+PLACES = ("Left", "Right", "Middle", "Mid left", "Mid right")  # where the home of each slot is
 PLAY_S = 10  # how long an animation asked here lasts
 VISIT_S = 600
 REFRESH_MS = 1000
@@ -101,6 +101,10 @@ PERSONAS = {
                  "pause": "1.4", "favorites": "reading writing typing deploy"},
     "claudemir": {"name": "Claudemir", "mood": "sleepy veteran", "pace": "0.65", "walk": "0.7",
                   "pause": "2.0", "favorites": "nap breathe coffee buffering"},
+    "claudio": {"name": "Claudio", "mood": "curious", "pace": "1.1", "walk": "1.1",
+                "pause": "0.9", "favorites": "lookaround prompt robot"},
+    "claudia": {"name": "Claudia", "mood": "perfectionist", "pace": "1.0", "walk": "0.9",
+                "pause": "1.1", "favorites": "typing context breathe"},
 }
 
 CSS = f"""
@@ -154,6 +158,10 @@ class Config:
         if not self.ids():
             for ident, values in PERSONAS.items():
                 self.ini[f"persona:{ident}"] = values
+        # a file from before a slot existed gets that slot's own personality
+        for slot, default in enumerate(PERSONAS):
+            if not self.ini["slots"].get(f"slot{slot}") and default not in self.ids():
+                self.ini[f"persona:{default}"] = PERSONAS[default]
         ids = self.ids()
         for slot, default in enumerate(PERSONAS):
             if self.ini["slots"].get(f"slot{slot}") not in ids:
@@ -670,7 +678,7 @@ class App:
     def page_claudes(self, box):
         tiles = Gtk.Box(spacing=6, homogeneous=True)
         graphs = []
-        for slot in (0, 2, 1):  # as they stand on the bar
+        for slot in (0, 3, 2, 4, 1):  # as they stand on the bar
             name = self.config.persona(self.config.slot(slot)).get("name", "?")
             tile = Panel(PLACES[slot].lower(), active=slot == self.slot, spacing=4)
             tile.add_row(self.sprite(lambda s=slot: slots_now()[s][1], 3))
