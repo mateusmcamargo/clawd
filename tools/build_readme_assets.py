@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Writes the illustrations and badges of README.md into docs/images/.
 
-Everything is drawn here from plain shapes, the animated mascots included: none of the artwork used
-by the bar is copied, since its license does not allow redistribution. Run it again after changing anything below.
+The layouts are drawn here; the mascots are the ready-made animation frames of the bar
+(~/.config/waybar/icons), embedded in the images. See the credits of the README for their origin.
+Run it again after changing anything below.
 """
+import base64
+import struct
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -39,52 +42,37 @@ def box(x, y, w, h, title):
             + text(x + 18, y + 5, title, CORAL, 13, bold=True))
 
 
-def blink(values, seconds, begin=0):
-    """Shows the parent element only in the steps marked 1."""
-    shown = ";".join("inline" if v else "none" for v in values)
-    return (f'<animate attributeName="display" values="{shown}" dur="{seconds}s" begin="{begin}s" '
-            f'calcMode="discrete" repeatCount="indefinite"/>')
+ICONS = Path.home() / ".config/waybar/icons"
+# the bar plays the walking frames on its own, so they have no entry in clawd.frames
+WALK = [(n, 120) for n in (0, 1, 2, 1)]
 
 
-def mascot(x, y, unit, mood="idle", travel=0, seconds=8):
-    """A mascot on a 12x9 grid with its top left corner at x, y. Moods: walk, work, wait, idle,
-    sleep. With "travel" it paces that many pixels to the right and back."""
-    def block(column, row, w, h, fill=CORAL):
-        return rect(column * unit, row * unit, w * unit, h * unit, fill)
-
-    body = [block(2, 1, 8, 5), block(0, 3, 2, 2)]
-    # the right arm goes up to call for attention
-    if mood == "wait":
-        body.append(f'<g>{block(10, 3, 2, 2)}{blink((1, 0), 0.8)}</g>')
-        body.append(f'<g>{block(10, 1, 2, 2)}{blink((0, 1), 0.8)}</g>')
-    else:
-        body.append(block(10, 3, 2, 2))
-    if mood == "sleep":
-        body += [block(3, 3, 2, 0.5, BG), block(7, 3, 2, 0.5, BG)]
-    else:
-        # open, with a short blink
-        body.append(f'<g>{block(3.5, 2, 1, 2, BG)}{block(7.5, 2, 1, 2, BG)}'
-                    f'{blink((1, 1, 1, 1, 1, 1, 1, 0), 3.2)}</g>')
-    columns = (2.5, 4, 7, 8.5)
-    if mood == "walk":
-        for step, begin in ((0, (1, 0)), (1, (0, 1))):
-            legs = "".join(block(c, 6, 1, 3 if i % 2 == step else 2) for i, c in enumerate(columns))
-            body.append(f'<g>{legs}{blink(begin, 0.36)}</g>')
-    else:
-        body += [block(c, 6, 1, 3) for c in columns]
-    if mood == "work":
-        for i in range(3):
-            body.append(f'<g>{block(3.5 + i * 2, -1.5, 1, 1)}'
-                        f'{blink([int(n >= i) for n in range(3)], 1.2)}</g>')
-    if mood == "sleep":
-        for i in range(2):
-            body.append(f'<g>{text((10 + i * 2) * unit, (1 - i * 2) * unit, "z", FG, 3 * unit, bold=True)}'
-                        f'{blink([int(n >= i) for n in range(3)], 1.8)}</g>')
+def mascot(x, y, scale, state, travel=0, seconds=8):
+    """The animation "state" with its 24 px body at x, y. With "travel" it paces that many pixels to
+    the right and back."""
+    lines = (line.split() for line in (ICONS / "clawd.frames").read_text().splitlines())
+    steps = WALK if state == "walking" else [(int(n), int(ms)) for name, n, ms in lines if name == state]
+    total = sum(ms for _, ms in steps)
+    times, at = [], 0
+    for _, ms in steps:
+        times.append(at / total)
+        at += ms
+    key_times = ";".join(f"{t:.4f}" for t in times)
+    frames = []
+    for number in sorted({n for n, _ in steps}):
+        data = (ICONS / f"clawd-{state}-{number}.png").read_bytes()
+        width, height = struct.unpack(">II", data[16:24])
+        shown = ";".join("inline" if n == number else "none" for n, _ in steps)
+        frames.append(
+            f'<image x="{-(width - 24) // 2 * scale}" width="{width * scale}" height="{height * scale}" '
+            f'style="image-rendering:pixelated" href="data:image/png;base64,'
+            f'{base64.b64encode(data).decode()}"><animate attributeName="display" values="{shown}" '
+            f'keyTimes="{key_times}" dur="{total}ms" calcMode="discrete" repeatCount="indefinite"/></image>')
     move = ""
     if travel:
-        move = (f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+        move = (f'<animateTransform attributeName="transform" type="translate" '
                 f'values="0 0;{travel} 0;0 0" dur="{seconds}s" repeatCount="indefinite"/>')
-    return f'<g transform="translate({x} {y})" shape-rendering="crispEdges"><g>{move}{"".join(body)}</g></g>'
+    return f'<g transform="translate({x} {y})"><g>{move}{"".join(frames)}</g></g>'
 
 
 def save(name, width, height, parts):
@@ -104,8 +92,8 @@ def banner():
                 if dot == "#":
                     parts.append(rect(x + column * 12, 38 + row * 12, 11, 11, CORAL))
         x += 80
-    parts += [mascot(30, 128, 5, "walk", 90, 7), mascot(752, 128, 5, "sleep"),
-              mascot(118, 40, 4, "wait"), mascot(702, 40, 4, "work")]
+    parts += [mascot(30, 110, 3, "walking", 90, 7), mascot(752, 110, 3, "asleep"),
+              mascot(120, 30, 3, "dance"), mascot(690, 30, 3, "coffee")]
     parts.append(text(440, 163, "the control room of the mascots in your waybar", MUTED, 18, "middle"))
     save("banner", 880, 200, parts)
 
@@ -114,8 +102,9 @@ def overview():
     parts = [rect(0, 0, 880, 250, BG), rect(20, 24, 840, 40, PANEL, LINE),
              text(40, 49, "1  2  3", MUTED), text(845, 49, "21:00", FG, anchor="end")]
     for x, name in ((200, "left"), (420, "middle"), (640, "right")):
-        mood, travel = {"left": ("walk", 60), "middle": ("wait", 0), "right": ("sleep", 0)}[name]
-        parts += [mascot(x - 1, 35, 2, mood, travel, 6), text(x + 11, 88, name, MUTED, 12, "middle"),
+        state, travel = {"left": ("walking", 60), "middle": ("waiting", 0),
+                         "right": ("asleep", 0)}[name]
+        parts += [mascot(x - 1, 32, 1, state, travel, 6), text(x + 11, 88, name, MUTED, 12, "middle"),
                   f'<path d="M{x + 11} 100 V150" stroke="{CORAL_DIM}" stroke-width="2" '
                   f'stroke-dasharray="4 4"/>']
     for x, title, line in ((90, "session", "working: run"), (340, "session", "waiting for you"),
@@ -132,8 +121,8 @@ def window():
     for i, (place, state, color) in enumerate((("left", "working", GREEN), ("middle", "idle", MUTED),
                                                 ("right", "waiting", CYAN))):
         x = 16 + i * 286
-        mood = {"working": "work", "idle": "sleep", "waiting": "wait"}[state]
-        parts += [box(x, 62, 276, 160, place), mascot(x + 18, 90, 3, mood),
+        animation = {"working": "actwrite", "idle": "asleep", "waiting": "waiting"}[state]
+        parts += [box(x, 62, 276, 160, place), mascot(x + 18, 82, 2, animation),
                   text(x + 70, 102, ("Claudinho", "Claudemir", "Claudete")[i], bold=True),
                   text(x + 70, 122, state, color, 13)]
         for n, height in enumerate((8, 14, 22, 30, 18, 26, 34, 12, 20, 28, 16, 10, 24, 32, 14, 6)):
